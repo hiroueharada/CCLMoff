@@ -30,6 +30,7 @@ Follow the steps below to use the CCLMoff model in your research or project.
 ### Prerequisites
 1. **Python >= 3.7**
 2. **Required Python Packages**: Install the packages listed in `requirements.txt`.
+   This includes the RNA-FM backbone (`rna-fm`), which CCLMoff imports as `fm`.
 3. **Cas-OFFinder**: Cas-OFFinder is required for the preprocessing step to generate sgRNA-target site mismatch pairs. Follow the steps below to install it:
 
    #### Installing Cas-OFFinder
