@@ -17,7 +17,7 @@ The development of CCLMoff paves the way for a comprehensive, end-to-end in sili
 - **Interpretability**: Highlights the significance of the seed region in off-target prediction.
 - **Support for Evaluating sgRNA-Target Site Pairs**: Evaluates whether a given sgRNA and target site pair constitutes a potential off-target site.
 - **Preprocessing Script**: Includes a preprocessing script (`preprocess.py`) to generate all possible sgRNA-target site mismatch pairs using Cas-OFFinder.
-- **Pre-trained Model**: Includes a ready-to-use pre-trained CCLMoff model for quick and easy predictions.
+- **Pre-trained Model**: A ready-to-use pre-trained CCLMoff model is distributed via Figshare (see *Dataset and Model Weights*).
 - **Custom Training Support**: Provides a training script (`train.py`) for fine-tuning or retraining the model on custom datasets.
 - **Comprehensive Documentation**: Detailed tutorials and documentation to guide users through setup, usage, and customization.
 
@@ -30,6 +30,9 @@ Follow the steps below to use the CCLMoff model in your research or project.
 ### Prerequisites
 1. **Python >= 3.7**
 2. **Required Python Packages**: Install the packages listed in `requirements.txt`.
+   This includes the RNA-FM backbone (`rna-fm`), which CCLMoff imports as `fm`.
+   RNA-FM weights (`RNA-FM_pretrained.pth`) are fetched on first use; to use a local
+   copy instead, set `RNA_FM_CHECKPOINT=/path/to/RNA-FM_pretrained.pth`.
 3. **Cas-OFFinder**: Cas-OFFinder is required for the preprocessing step to generate sgRNA-target site mismatch pairs. Follow the steps below to install it:
 
    #### Installing Cas-OFFinder
@@ -63,7 +66,7 @@ Follow the steps below to use the CCLMoff model in your research or project.
 
 1. **Clone the Repository**:
    ```bash
-   git clone https://github.com/yourusername/CCLMoff.git
+   git clone https://github.com/duwa2/CCLMoff.git
    ```
 
 2. **Navigate to the Repository Folder**:
@@ -100,7 +103,7 @@ python preprocess.py --sgRNA GAGTCCGAGCAGAAGAAGAANGG --output output.txt --misma
 The script will generate a file (`output.txt`) containing all possible sgRNA-target site mismatch pairs.
 
 ### 2. **Running the Pre-trained Model**
-We have included a pre-trained CCLMoff model in the repository for ready-to-use predictions. To run the model on your data:
+The pre-trained CCLMoff model is distributed via Figshare (see *Dataset and Model Weights*). Download it before running the commands below. To run the model on your data:
 ```bash
 python my_model.py --input <input_data> --model <model_path>
 ```
@@ -124,7 +127,7 @@ python train.py --data <training_data> --output <output_model_path>
 The training dataset and pre-trained model weights used for developing CCLMoff are available on Figshare. These resources are essential for training, testing, and reproducing the results of the model.
 
 - **Training Dataset**: [Download on Figshare](https://doi.org/10.6084/m9.figshare.27080566.v2)
-- **Pre-trained Model Weights**: Included in the repository under `models/`.
+- **Pre-trained Model Weights**: [Download on Figshare](https://doi.org/10.6084/m9.figshare.27080566.v2). Place `CCLMoff_V1.pt` under `checkpoints/`.
 
 ---
 
@@ -139,7 +142,7 @@ This script runs the pretrained `CCLMoff_V1` [Download](https://doi.org/10.6084/
 **Usage:**
 
 ```bash
-bash scripts/run_inference.sh
+bash run_inference.sh
 ```
 
 This will generate a prediction file (e.g., `outputs/test.json` or `outputs/test.tsv`) based on your setup. Make sure your environment is activated and the model checkpoint exists under `checkpoints/`.

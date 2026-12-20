@@ -1,0 +1,13 @@
+# Core
+torch==2.0.1
+numpy==1.23.5
+pandas==1.5.2
+scikit-learn==1.1.3
+tqdm==4.64.1
+
+# RNA language model backbone. Installs as `import fm`, not `import rnafm`.
+rna-fm==0.2.2
+
+# Plotting for the interpretability figures
+matplotlib==3.6.2
+seaborn==0.12.1
